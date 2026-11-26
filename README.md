@@ -16,13 +16,13 @@ Needs your thruuu MCP key, no code and no API key. Connect the MCP server to you
 
 | Skill | Type | What it does |
 |---|---|---|
-| [`thruuu-question-explorer`](skills/thruuu-question-explorer/SKILL.md) | MCP | Builds an interactive question explorer from a seed keyword, in four tabs: a question tree (People Also Asked three levels deep), all questions found (People Also Asked, ranking page headings, AI Overview sources), article groups showing which questions fit one article, and, on plans that include them, the brands the AI Overview names. Shown as one HTML page, with a CSV export. Uses your MCP key, not the API key. Quotes the credit cost (about 21 credits for three levels) and waits for your yes. |
+| [`thruuu-question-explorer`](skills/thruuu-question-explorer/SKILL.md) | MCP | Builds an interactive question explorer from a seed keyword, in four tabs: a question tree (People Also Asked three levels deep), all questions found (People Also Asked, ranking page headings, AI Overview sources), article groups showing which questions fit one article, and, on plans that include them, the brands the AI Overview names. Shown as one HTML page in Claude Code, or as a page inside the conversation in Claude and ChatGPT through the thruuu MCP, with a CSV export. Uses your MCP key, not the API key. Quotes the credit cost (about 21 credits for three levels) and waits for your yes. |
 
 What you need:
 
 - A thruuu account on any plan (Free works, with limits).
 - The thruuu MCP server connected to your assistant: [setup guide](https://thruuu.com/learn/seo-mcp-server/). Check it by asking "What is my thruuu credit balance?"
-- Python 3 for the interactive page (no packages to install). Without it you get the same lists in chat.
+- Python 3 for the interactive page in Claude Code (no packages to install). In Claude and ChatGPT the page appears inside the conversation through the thruuu MCP, no Python needed.
 
 Install, Claude Code (one command, one skill):
 

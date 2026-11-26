@@ -7,6 +7,8 @@ Usage: python3 render.py <data.json> <out.html>   build the page
 Also derives the article groups, the all-questions list, related-search modifiers and the
 plan flags. Stdlib only, no network. Exit 1 with a message on invalid data.
 """
+# Mirrored in thruuu-public-api src/mcp/questionExplorer/clean.js (the show_question_explorer tool).
+# After any change here, run node scripts/testQuestionExplorerParity.js --live in that repo.
 import copy
 import json
 import os
