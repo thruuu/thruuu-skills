@@ -74,6 +74,16 @@ mkdir -p ~/.claude/skills && cp -R thruuu-skills/skills/* ~/.claude/skills/
 
 Use `.claude/skills/` in your project instead of `~/.claude/skills/` to install for one project only. The zip for any skill is on every release at `https://github.com/thruuu/thruuu-skills/releases/latest/download/<skill>.zip`; to build them yourself run `python3 scripts/build-skill-zips.py` (writes `dist/`).
 
+## Also available through the thruuu MCP
+
+If you have connected the thruuu MCP, `thruuu-question-explorer` is offered by the server in Claude Code 2.1.331 or later and on claude.ai connectors that support skills over MCP. There is nothing to download, and it updates when thruuu releases.
+
+- Not available in cloud sessions, `claude -p`, GitHub Actions or the Agent SDK.
+- On Team and Enterprise plans, an owner must enable "Skills over MCP" in organization settings.
+- The other thruuu skills (data pull, content strategy, content pipeline) need an API key and local Python, so they stay GitHub-only.
+- If you installed the zip as well, both copies appear. In Claude Code the served one is prefixed with the server name, for example `thruuu:thruuu-question-explorer`. Keep either one.
+- The install instructions above stay the route for every case listed here.
+
 ## Credits
 
 Reading data never costs credits. The Content Pipeline does, and the skills always show the cost and ask before spending anything. Costs per step are in the [Content Pipeline reference](https://thruuu.com/learn/content-pipeline-api/).

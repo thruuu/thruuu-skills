@@ -22,6 +22,14 @@ Builds a question tree from a seed keyword and turns it into four tabs: Question
 
 Install the three API skill folders together (for example in `~/.claude/skills/`), or one command per set, see the README. They work in Claude Code; on claude.ai only if the thruuu API host is on the network allowlist; not in the Claude API skills runtime, which has no network. The site check needs the WebSearch tool; without it, the sitemap fallback needs network access to the client's site. The API key comes from `THRUUU_API_KEY` (Account > API, Professional or Agency plan) and is never printed; `THRUUU_API_BASE` defaults to `https://api.thruuu.com`.
 
+## Releases and the MCP copy
+
+The thruuu MCP server serves `thruuu-question-explorer` from a release of this repo.
+
+- A tag `vX.Y.Z` is what the server pins. The `version` in `package.json` equals the tag without the `v`.
+- Batch edits per release. A changed file makes hosts ask the user to approve the skill again, so avoid a release for a single-line edit.
+- Keep every text file under 100 KB and the skill folder under 400 KB. No binary or archive file, no `dist/` folder, no `.pyc`: the server build fails otherwise.
+
 ## Which report answers what
 
 | Question | Topic Clusters project | AIO Monitoring report |
