@@ -14,7 +14,7 @@ import urllib.request
 DEFAULT_BASE = "https://api.thruuu.com"
 
 ERROR_HELP = {
-    401: "401 Unauthorized: THRUUU_API_KEY is missing, wrong or revoked. Create a key in thruuu under Settings > API.",
+    401: "401 Unauthorized: THRUUU_API_KEY is missing, wrong or revoked. Create a key in thruuu under Account > API.",
     403: "403 Forbidden: the account plan does not include API access (Professional or Agency plan required).",
     404: "404 Not found: the id does not exist or belongs to another account. Run `pull.py list` to see valid ids.",
 }
@@ -43,7 +43,7 @@ class Client:
             sys.exit(
                 "THRUUU_API_KEY is not set. Export it first, for example:\n"
                 "  export THRUUU_API_KEY=\"$(cat path/to/key-file)\"\n"
-                "The key is in thruuu under Settings > API. Never paste it into a skill file."
+                "The key is in thruuu under Account > API. Never paste it into a skill file."
             )
         self.base = (base or os.environ.get("THRUUU_API_BASE") or DEFAULT_BASE).rstrip("/")
         self.max_retries = max_retries

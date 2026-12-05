@@ -54,7 +54,7 @@ Use the balance from Step 1. Show, in the user's language:
 
 > Question explorer for "<seed>" (<country>, <language>, <device>), <3|2> levels. Up to about <21|5> Google searches, up to about <21|5> credits, no AI engines. Repeated questions are skipped, so the real cost can be lower. The searches are saved as analyses in your thruuu account (about <21|5> new entries in your SERP analyses). Your balance is <N>. Shall I start? I'll also build an interactive page. Say 'no page' if you only want the data in chat.
 
-Say the page sentence once, here. Wait for an explicit yes. If the balance is below the estimate, say so, offer 2 levels (about 5 credits) and start nothing.
+Say the page sentence once, here. If the user turned on "Ask me before spending credits" on their thruuu MCP page, their assistant shows a confirmation for each search: tell them this in the quote. Wait for an explicit yes. If the balance is below the estimate, say so, offer 2 levels (about 5 credits) and start nothing.
 
 ## Step 3: Seed
 

@@ -20,7 +20,7 @@ Builds a question tree from a seed keyword and turns it into four tabs: Question
 - `scripts/render.py` does the deterministic work: cleans headings, folds brands, builds the lead-based Article groups (a question joins a group when it shares 4 or more of the top 10 result URLs with the group's lead) and the merged All questions list. It writes the page, or with `--text` the same lists for chat.
 - Each tab ends on a copyable prompt that continues in thruuu: a brief from an existing analysis, a topic cluster from the full list, a search intent check, an AI Overview report.
 
-Install the three API skill folders together (for example in `~/.claude/skills/`), or one command per set, see the README. They work in Claude Code; on claude.ai only if the thruuu API host is on the network allowlist; not in the Claude API skills runtime, which has no network. The site check needs the WebSearch tool; without it, the sitemap fallback needs network access to the client's site. The API key comes from `THRUUU_API_KEY` (Settings > API, Professional or Agency plan) and is never printed; `THRUUU_API_BASE` defaults to `https://api.thruuu.com`.
+Install the three API skill folders together (for example in `~/.claude/skills/`), or one command per set, see the README. They work in Claude Code; on claude.ai only if the thruuu API host is on the network allowlist; not in the Claude API skills runtime, which has no network. The site check needs the WebSearch tool; without it, the sitemap fallback needs network access to the client's site. The API key comes from `THRUUU_API_KEY` (Account > API, Professional or Agency plan) and is never printed; `THRUUU_API_BASE` defaults to `https://api.thruuu.com`.
 
 ## Which report answers what
 

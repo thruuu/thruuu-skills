@@ -21,7 +21,7 @@ The only skill in the set that talks to the thruuu API (thruuu-content-strategy'
 
 ## Setup (once)
 
-1. The user creates a key in thruuu under **Settings > API** (Professional or Agency plan).
+1. The user creates a key in thruuu under **Account > API** (Professional or Agency plan).
 2. They export it in their shell, for example `export THRUUU_API_KEY="$(cat ~/.config/thruuu/key)"`. Suggest a `0600` file, never a skill file.
 3. `THRUUU_API_BASE` defaults to `https://api.thruuu.com`. Set it for a staging or local server.
 4. Run `check`:
@@ -33,7 +33,7 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/pull.py check
 | Result | Tell the user |
 |---|---|
 | `OK` on both APIs | Ready. |
-| `401` | Key missing, wrong or revoked. Recreate it under Settings > API. |
+| `401` | Key missing, wrong or revoked. Recreate it under Account > API. |
 | `403` | Plan does not include API access (Professional or Agency needed). |
 | `Cannot reach` | Wrong `THRUUU_API_BASE` or no network. On claude.ai the thruuu host must be on the network allowlist; the Claude API skills runtime has no network at all. |
 
