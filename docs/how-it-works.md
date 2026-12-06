@@ -2,7 +2,7 @@
 
 Technical reference for developers and agents: what each skill does, which API calls it makes, how the plan is scored, and the data traps to know about. The method behind the plan is explained on the thruuu blog.
 
-Two kinds of skill. `thruuu-data-pull`, `thruuu-content-strategy` and `thruuu-content-pipeline` run over the thruuu REST API v2 (API key, Python 3). `thruuu-question-explorer` runs over the thruuu MCP server (MCP key; Python 3 only for its interactive page). Rule thresholds and their reasons: `skills/thruuu-content-strategy/references/decision-model.md`. API field notes: `skills/thruuu-data-pull/references/api-fields.md`. Full API references: [AI Overview monitoring](https://thruuu.com/learn/aio-monitoring-api/), [Topic Clusters](https://thruuu.com/learn/topic-clusters-api/), [Content Pipeline](https://thruuu.com/learn/content-pipeline-api/).
+Two kinds of skill. `thruuu-data-pull`, `thruuu-content-strategy` and `thruuu-content-pipeline` run over the thruuu REST API v2 (API key, Python 3). `thruuu-question-explorer` runs over the thruuu MCP server (sign-in or MCP key; Python 3 only for its local interactive page). Rule thresholds and their reasons: `skills/thruuu-content-strategy/references/decision-model.md`. API field notes: `skills/thruuu-data-pull/references/api-fields.md`. Full API references: [AI Overview monitoring](https://thruuu.com/learn/aio-monitoring-api/), [Topic Clusters](https://thruuu.com/learn/topic-clusters-api/), [Content Pipeline](https://thruuu.com/learn/content-pipeline-api/).
 
 ## The skills
 
@@ -29,6 +29,16 @@ The thruuu MCP server serves `thruuu-question-explorer` from a release of this r
 - A tag `vX.Y.Z` is what the server pins. The `version` in `package.json` equals the tag without the `v`.
 - Batch edits per release. A changed file makes hosts ask the user to approve the skill again, so avoid a release for a single-line edit.
 - Keep every text file under 100 KB and the skill folder under 400 KB. No binary or archive file, no `dist/` folder, no `.pyc`: the server build fails otherwise.
+
+### Release notes
+
+**v1.2.0**
+- Question explorer: where the assistant cannot run Python (Claude Desktop, claude.ai, ChatGPT), it calls the thruuu tool `show_question_explorer` and the explorer appears as a page in the conversation. Claude Code keeps `render.py`.
+- Question explorer: when the host tracks a search as a task, it waits for the task result instead of calling `get_serp_analysis_status`. With a Job ID it still checks about once a minute.
+- Connecting: signing in (no key) is now the default; the MCP key is the alternative.
+
+**v1.1.0**
+- First tagged release: `package.json` for install by tag, and the MCP copy of `thruuu-question-explorer`.
 
 ## Which report answers what
 
