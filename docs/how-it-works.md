@@ -32,6 +32,9 @@ The thruuu MCP server serves `thruuu-question-explorer` from a release of this r
 
 ### Release notes
 
+**v1.2.1**
+- Question explorer page: the Brands header lines up with its columns on narrow screens, "1 variant" is singular, and Expand all and Collapse all hide together outside the tree tab.
+
 **v1.2.0**
 - Question explorer: where the assistant cannot run Python (Claude Desktop, claude.ai, ChatGPT), it calls the thruuu tool `show_question_explorer` and the explorer appears as a page in the conversation. Claude Code keeps `render.py`.
 - Question explorer: when the host tracks a search as a task, it waits for the task result instead of calling `get_serp_analysis_status`. With a Job ID it still checks about once a minute.

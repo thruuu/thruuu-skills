@@ -208,7 +208,7 @@
     .xband { grid-template-columns: minmax(0, 1fr); padding: 0 14px 14px 14px; }
     .x .brief { padding-left: 14px; }
     .rhead .bar, .rrow .bar, .rhead span:last-child, .rrow span:last-child { display: none; }
-    .rhead, .rrow { grid-template-columns: 20px minmax(0, 1fr) 44px; padding: 0 12px; }
+    .rhead, .rrow { grid-template-columns: 20px minmax(0, 1fr) 70px; padding: 0 12px; }
   }
 
   /* next step box + all questions */
@@ -252,8 +252,10 @@
       <button data-v="groups" role="tab">Article groups</button>
       <button data-v="brands" role="tab">Brands</button>
     </div>
-    <button class="btn" id="expand">Expand all</button>
-    <button class="btn" id="collapse">Collapse all</button>
+    <div class="toolbar" id="treeBtns">
+      <button class="btn" id="expand">Expand all</button>
+      <button class="btn" id="collapse">Collapse all</button>
+    </div>
   </div>
 
   <div class="split" id="split">
@@ -533,10 +535,10 @@
     if (!BRANDS_ON) { sub.textContent = ''; el.append(h('div', { class: 'notice', text: 'Brands named in AI Overviews are not included on the ' + PLAN + ' plan. AI Overview presence is still shown per question.' })); return; }
     sub.textContent = 'Counted on the ' + aioN + ' searches where Google showed an AI Overview. Versions of a brand are counted under the main brand, file names and groups are left out. Click a brand to see the questions where it is named.';
     var max = OTHERS.length ? OTHERS[0].nodes.length : 1;
-    el.append(h('div', { class: 'rhead' }, h('span'), h('span', { text: 'Brand' }), h('span'), h('span', { class: 'n', text: 'Questions' }), h('span', { class: 'n', text: 'Branches' })));
+    el.append(h('div', { class: 'rhead' }, h('span'), h('span', { text: 'Brand' }), h('span', { class: 'bar' }), h('span', { class: 'n', text: 'Questions' }), h('span', { class: 'n', text: 'Branches' })));
     OTHERS.forEach(function (b, i) {
       el.append(h('button', { class: 'rrow' + (selBrand === b.key ? ' sel' : ''), 'aria-expanded': selBrand === b.key ? 'true' : 'false', onclick: function () { selBrand = selBrand === b.key ? null : b.key; renderBrands(); } },
-        h('span', { class: 'rk', text: String(i + 1) }), h('span', { class: 'nm', text: b.name + (VARS[b.key] ? ', incl. ' + VARS[b.key].length + ' variants' : '') }),
+        h('span', { class: 'rk', text: String(i + 1) }), h('span', { class: 'nm', text: b.name + (VARS[b.key] ? ', incl. ' + plural(VARS[b.key].length, 'variant', 'variants') : '') }),
         h('span', { class: 'bar' }, h('i', { style: 'width:' + Math.round(b.nodes.length / max * 100) + '%' })),
         h('span', { class: 'n', text: String(b.nodes.length) }), h('span', { class: 'n', text: b.nb + ' of ' + LV1 })));
       if (selBrand === b.key) el.append(h('div', { class: 'bdetail' }, h('h4', { text: 'Named in the AI Overview for' }), h('ul', {}, b.nodes.map(function (n) { return h('li', { text: n.q }); }))));
@@ -570,8 +572,7 @@
     document.getElementById('acard').hidden = view !== 'all';
     document.getElementById('gcard').hidden = view !== 'groups';
     document.getElementById('bcard').hidden = view !== 'brands';
-    document.getElementById('expand').hidden = view !== 'tree';
-    document.getElementById('collapse').hidden = view !== 'tree';
+    document.getElementById('treeBtns').hidden = view !== 'tree';
     if (view === 'tree') { document.getElementById('split').className = 'split' + (SEL ? ' has-sel' : ''); panelEl(); }
     if (view === 'all') renderAll();
     if (view === 'groups') renderGroups();
